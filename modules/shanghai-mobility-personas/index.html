@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>上海出行模拟人群画像</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Shanghai Mobility Simulation</p>
+          <h1>上海出行模拟人群画像工作台</h1>
+        </div>
+        <div class="summary-strip" id="summaryStrip"></div>
+      </header>
+
+      <section class="workspace">
+        <aside class="persona-rail" aria-label="人群画像列表">
+          <div class="rail-head">
+            <h2>画像类型</h2>
+            <span id="personaCount"></span>
+          </div>
+          <div class="persona-list" id="personaList"></div>
+        </aside>
+
+        <section class="detail-view">
+          <div class="detail-hero">
+            <div>
+              <p class="eyebrow" id="selectedSegment"></p>
+              <h2 id="selectedTitle"></h2>
+              <p class="lead" id="selectedRhythm"></p>
+            </div>
+            <div class="share-badge">
+              <span>样本识别</span>
+              <strong id="selectedShare"></strong>
+            </div>
+          </div>
+
+          <div class="profile-grid">
+            <section class="panel demographics-panel">
+              <div class="panel-head">
+                <h3>基础画像</h3>
+              </div>
+              <dl class="demographics" id="demographics"></dl>
+            </section>
+
+            <section class="panel values-panel">
+              <div class="panel-head">
+                <h3>共同价值倾向</h3>
+              </div>
+              <div class="value-tags" id="valueTags"></div>
+              <div class="radar-wrap" id="radarChart"></div>
+            </section>
+          </div>
+
+          <section class="panel rhythm-panel">
+            <div class="panel-head split-head">
+              <div>
+                <h3>24 小时时间节律</h3>
+                <p>按小时呈现活动占比，适合直接给 agent 作为日程约束。</p>
+              </div>
+              <div class="legend" id="activityLegend"></div>
+            </div>
+            <div class="chart-area" id="rhythmChart"></div>
+          </section>
+
+          <div class="profile-grid lower-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <h3>日内活动时长</h3>
+              </div>
+              <div class="activity-bars" id="activityBars"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>画像节律校准</h3>
+                  <p>亮线为当前画像，暗线为全城 LBS 基线。</p>
+                </div>
+              </div>
+              <div class="sample-chart" id="sampleChart"></div>
+            </section>
+          </div>
+
+          <section class="panel prompt-panel">
+            <div class="panel-head split-head">
+              <div>
+                <h3>给 LLM Agent 的画像提示词</h3>
+              </div>
+              <button class="copy-button" id="copyPrompt" type="button">复制提示词</button>
+            </div>
+            <pre id="promptText"></pre>
+          </section>
+
+          <section class="panel evidence-panel">
+            <div class="panel-head">
+              <h3>数据依据与建模口径</h3>
+            </div>
+            <ul id="evidenceList"></ul>
+          </section>
+
+          <section class="panel census-panel" id="censusPanel">
+            <div class="panel-head split-head">
+              <div>
+                <h3>七普职业中类画像</h3>
+                <p id="censusSummaryText"></p>
+              </div>
+            </div>
+            <div class="census-controls">
+              <input id="censusSearch" type="search" placeholder="搜索职业或大类" autocomplete="off" />
+              <div class="segmented-control" id="censusGenderFilter" aria-label="性别筛选">
+                <button class="active" type="button" data-gender="all">全部</button>
+                <button type="button" data-gender="男">男</button>
+                <button type="button" data-gender="女">女</button>
+              </div>
+            </div>
+            <div class="census-table" id="censusTable"></div>
+            <div class="census-detail" id="censusDetail"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="data/personas.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
